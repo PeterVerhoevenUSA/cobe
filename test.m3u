@@ -2,7 +2,7 @@
 #EXTINF:-1 group-title="Test Channels",Blender Channel (by iReplay.tv)
 https://ireplay.tv/test/blender.m3u8
 #EXTINF:-1 group-title="Test Channels",Unified Streaming Live Demo
-https://demo.unified-streaming.com/k8s/live/stable/scte35.isml/.m3u8
+https://demo.unified-streaming.com/k8s/live/trunk/live.isml/.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/500px-Big_buck_bunny_poster_big.jpg" group-title="Animation",Big Buck Bunny (2008)
 https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/ElephantsDreamPoster.jpg/500px-ElephantsDreamPoster.jpg" group-title="Animation",Elephants Dream (2006)
