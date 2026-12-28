@@ -1,0 +1,35 @@
+--- a/ffmpeg_jni.cc
++++ b/ffmpeg_jni.cc
+@@ -237,17 +237,17 @@
+   if (codecId == AV_CODEC_ID_TRUEHD) {
+     // Release and recreate the context if the codec is TrueHD.
+     // TODO: Figure out why flushing doesn't work for this codec.
++    const jboolean outputFloat =
++        context->request_sample_fmt == OUTPUT_FORMAT_PCM_FLOAT;
++    const jint channelCount = context->ch_layout.nb_channels;
+     releaseContext(context);
+     const AVCodec *codec = avcodec_find_decoder(codecId);
+     if (!codec) {
+       LOGE("Unexpected error finding codec %d.", codecId);
+       return 0L;
+     }
+-    jboolean outputFloat =
+-        (jboolean)(context->request_sample_fmt == OUTPUT_FORMAT_PCM_FLOAT);
+     return (jlong)createContext(env, codec, extraData, outputFloat,
+-                                /* rawSampleRate= */ -1,
+-                                /* rawChannelCount= */ -1);
++                                /* rawSampleRate= */ -1, channelCount);
+   }
+ 
+   avcodec_flush_buffers(context);
+@@ -296,6 +296,10 @@
+       context->codec_id == AV_CODEC_ID_PCM_ALAW) {
+     context->sample_rate = rawSampleRate;
+     av_channel_layout_default(&context->ch_layout, rawChannelCount);
++  } else if (context->codec_id == AV_CODEC_ID_TRUEHD && rawChannelCount > 0) {
++    // FFmpeg 6.0 uses the stream's channel count to initialize the substream
++    // layout for single-substream TrueHD. The decoder sets the speaker layout.
++    context->ch_layout.nb_channels = rawChannelCount;
+   }
+   context->err_recognition = AV_EF_IGNORE_ERR;
+   int result = avcodec_open2(context, codec, NULL);

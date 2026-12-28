@@ -11,6 +11,8 @@ Cobe (Apple TV) uses the open-source parts below. This folder holds the complete
 | LibTrueHD | 2.3.1 | MIT and Apache 2.0 | No | [superuser404notfound/LibTrueHD](https://github.com/superuser404notfound/LibTrueHD/tree/2.3.1) |
 | LibDovi | 2.1.0 | MIT | No | [superuser404notfound/LibDovi](https://github.com/superuser404notfound/LibDovi/tree/2.1.0) |
 
+Cobe for Google TV uses its own build of FFmpeg 6.0: see [ffmpeg-android/](ffmpeg-android/).
+
 FFmpeg and its companions are inside Cobe as separate dynamic frameworks (`Frameworks/AetherLib*.framework`), so they can be replaced with another build. The full licence texts are in the app under Settings > About > Licence Texts.
 
 ## What Cobe changed
